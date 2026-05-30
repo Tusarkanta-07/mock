@@ -24,8 +24,37 @@ body {
   min-height: 100vh;
   background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
   overflow-x: hidden;
+  line-height: 1.6;
+  position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(900px 520px at 12% 8%, rgba(0, 210, 255, 0.18), transparent 65%),
+    radial-gradient(700px 520px at 85% 18%, rgba(124, 92, 255, 0.16), transparent 60%),
+    radial-gradient(700px 700px at 50% 90%, rgba(0, 230, 118, 0.12), transparent 60%);
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 140px 140px;
+  opacity: 0.2;
+  mix-blend-mode: soft-light;
+  z-index: 0;
+  pointer-events: none;
 }
 
 a {
@@ -44,7 +73,7 @@ button {
   position: fixed;
   inset: 0;
   overflow: hidden;
-  z-index: 0;
+  z-index: 1;
 }
 
 .orb {
@@ -54,6 +83,8 @@ button {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(0, 210, 255, 0.25), transparent 70%);
   filter: blur(8px);
+  mix-blend-mode: screen;
+  opacity: 0.9;
   animation: float 14s ease-in-out infinite;
 }
 
@@ -78,7 +109,7 @@ button {
 
 .app-shell {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 1100px;
   margin: 0 auto;
   padding: 40px 20px 60px;
@@ -108,6 +139,18 @@ button {
   border-radius: 14px;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   box-shadow: 0 10px 25px rgba(0, 210, 255, 0.35);
+  position: relative;
+}
+
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 16px;
+  background: radial-gradient(circle, rgba(0, 210, 255, 0.35), transparent 70%);
+  opacity: 0.8;
+  filter: blur(8px);
+  z-index: -1;
 }
 
 .tagline {
@@ -144,12 +187,27 @@ button {
 }
 
 .card {
-  background: var(--card-bg);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.03)
+  );
   border-radius: 20px;
-  border: 1px solid var(--card-border);
-  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   padding: 22px;
   backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 100% at 0% 0%, rgba(255, 255, 255, 0.18), transparent 60%);
+  opacity: 0.8;
+  pointer-events: none;
 }
 
 .card-button {
@@ -159,15 +217,21 @@ button {
 }
 
 .card-button:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45);
   border-color: rgba(0, 210, 255, 0.4);
+}
+
+.card-button:focus-visible {
+  outline: 2px solid rgba(0, 210, 255, 0.65);
+  outline-offset: 2px;
 }
 
 .card-title {
   font-family: "Poppins", sans-serif;
   font-size: 1.1rem;
   margin-bottom: 6px;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .card-meta {
@@ -260,6 +324,8 @@ button {
   align-items: center;
   cursor: pointer;
   transition: transform 0.2s ease, border 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
 }
 
 .option-btn:hover {
@@ -271,6 +337,16 @@ button {
 .option-btn.selected {
   border-color: var(--accent);
   background: rgba(0, 210, 255, 0.15);
+  box-shadow: 0 16px 30px rgba(0, 210, 255, 0.18);
+}
+
+.option-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 120% at 10% 0%, rgba(255, 255, 255, 0.18), transparent 55%);
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .option-letter {
@@ -299,6 +375,7 @@ button {
 
 .btn.primary {
   background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  background-size: 200% 200%;
   box-shadow: 0 12px 25px rgba(0, 210, 255, 0.35);
 }
 
@@ -308,6 +385,11 @@ button {
 
 .btn:hover {
   transform: scale(1.03);
+}
+
+.btn.primary:hover {
+  background-position: 100% 50%;
+  box-shadow: 0 16px 32px rgba(0, 210, 255, 0.4);
 }
 
 .loading-card,
